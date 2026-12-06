@@ -230,7 +230,17 @@ footer {
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(148,100,155,0.25);
 }
-  
+  .products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+.card {
+  min-width: 0;
+  width: 100%;
+}
 </style>
 </head>
 
