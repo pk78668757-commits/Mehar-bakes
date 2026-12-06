@@ -360,6 +360,33 @@ function updateFudgePrice() {
     );
 }
 </script>
+  
+<script>
+function showCategory(categoryName) {
+  document.querySelectorAll('.category').forEach(function(category) {
+    category.style.display = 'none';
+  });
+
+  document.getElementById(categoryName).style.display = 'block';
+}
+
+function updateFudgePrice() {
+  const select = document.getElementById("fudgeSize");
+  const price = select.value;
+  const weight = select.options[select.selectedIndex].dataset.weight;
+
+  document.getElementById("fudgePrice").innerText =
+    "Rs. " + Number(price).toLocaleString("en-PK");
+
+  document.getElementById("fudgeOrder").href =
+    "https://wa.me/923053733161?text=" +
+    encodeURIComponent(
+      "Hello MEHAR BAKES! I want Fudge Cake, " +
+      weight + " Pound, Rs. " + price
+    );
+}
+</script>
+  
 </body>
 </html>
 
