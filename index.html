@@ -287,40 +287,74 @@ footer {
   <button class="category-btn" onclick="showCategory('brownies')">BROWNIES</button>
   </div>
 
-  <!-- CAKES -->
-  <div id="cakes" class="category">
-    <h2>Our Cakes</h2>
-    <div class="products">
+  
+<!-- CAKES -->
+<div id="cakes" class="category">
+  <h2>Our Cakes</h2>
 
-      <div class="card">
-        <img src="IMG-20261206-WA0049.jpg"
-             alt="Fudge Cake"
-             style="width:100%;height:130px;object-fit:cover;border-radius:12px;">
+  <div class="products">
 
-        <h3>Fudge Cake</h3>
-        <p>
-  Soft chocolate sponge with creamy malt frosting,
-  perfectly sweet and delicious.
-        </p>
+    <!-- FUDGE CAKE -->
+    <div class="card">
+      <img src="IMG-20261206-WA0049.jpg"
+           alt="Fudge Cake"
+           style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
 
-        <select id="fudgeSize" onchange="updateFudgePrice()"
-                style="padding:10px;margin:12px;width:90%;">
-          <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
-          <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
-          <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
-        </select>
+      <h3>Fudge Cake</h3>
 
-        <h3 id="fudgePrice">Rs. 1,600</h3>
+      <p>
+        Creamy Malt Frosting with an extremely soft sponge,
+        and made perfectly chocolatey for your taste buds.
+      </p>
 
-        <a class="order-btn" id="fudgeOrder"
-           href="https://wa.me/923053733161?text=I%20want%20Fudge%20Cake">
-          Order on WhatsApp
-        </a>
-      </div>
+      <select id="fudgeSize" onchange="updateFudgePrice()"
+              style="width:100%;padding:7px;margin:6px 0;">
+        <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
+        <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
+        <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
+      </select>
 
+      <h3 id="fudgePrice">Rs. 1,600</h3>
+
+      <a class="order-btn" id="fudgeOrder"
+         href="https://wa.me/923053733161?text=I%20want%20Fudge%20Cake">
+        Order on WhatsApp
+      </a>
     </div>
-  </div>
 
+    <!-- VANILLA CAKE -->
+    <div class="card">
+      <img src="IMG-20261207-WA0000.jpg"
+           alt="Vanilla Cake"
+           style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+
+      <h3>Vanilla Cake</h3>
+
+      <p>
+        Creamy vanilla frosting with an extremely soft sponge,
+        layered with delicious vanilla cream and made perfectly
+        sweet to delight your taste buds. 🤍
+      </p>
+
+      <select id="vanillaSize" onchange="updateVanillaPrice()"
+              style="width:100%;padding:7px;margin:6px 0;">
+        <option value="900" data-weight="1">1 Pound - Rs. 900</option>
+        <option value="1500" data-weight="2">2 Pound - Rs. 1,500</option>
+        <option value="2300" data-weight="3">3 Pound - Rs. 2,300</option>
+        <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
+      </select>
+
+      <h3 id="vanillaPrice">Rs. 900</h3>
+
+      <a class="order-btn" id="vanillaOrder"
+         href="https://wa.me/923053733161?text=I%20want%20Vanilla%20Cake">
+        Order on WhatsApp
+      </a>
+    </div>
+
+  </div>
+</div>
+  
   
 <!-- COOKIES -->
 <div id="cookies" class="category" style="display:none;">
