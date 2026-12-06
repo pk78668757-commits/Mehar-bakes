@@ -1,1 +1,305 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MEHAR BAKES | Homemade Cakes & Desserts</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #fffdf8;
+  color: #45344b;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #f3eaf5;
+  text-align: center;
+  padding: 25px 15px;
+  border-bottom: 2px solid #d7bfdc;
+}
+
+.logo {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #c5a2ca;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-size: 30px;
+  color: #8b6193;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #806c85;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+nav {
+  background: #8b6193;
+  padding: 15px 5px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 75px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,#f8eff8,#fff9ed);
+}
+
+.hero h2 {
+  font-size: 38px;
+  color: #895f91;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #77677a;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero button {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  background: #946b9c;
+  color: white;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.section {
+  padding: 55px 18px;
+  text-align: center;
+}
+
+.section h2 {
+  color: #895f91;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.section p {
+  color: #796d7d;
+  line-height: 1.7;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #eadbea;
+  border-radius: 16px;
+  padding: 25px 15px;
+  box-shadow: 0 5px 18px #8b619315;
+}
+
+.product-placeholder {
+  background: #f5edf6;
+  border-radius: 12px;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #895f91;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+.about {
+  background: #f5edf6;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.about h2 {
+  color: #895f91;
+  margin-bottom: 18px;
+}
+
+.about p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+  color: #716474;
+}
+
+.contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  color: #895f91;
+  margin-bottom: 15px;
+}
+
+.order-btn {
+  display: inline-block;
+  background: #8b6193;
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+footer {
+  background: #8b6193;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+@media(max-width:480px) {
+  header h1 {
+    font-size: 25px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  nav a {
+    margin: 5px;
+    display: inline-block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="1796578449425.jpg"
+       class="logo"
+       alt="MEHAR BAKES Logo">
+
+  <h1>MEHAR BAKES</h1>
+  <p>HOMEMADE WITH LOVE</p>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#products">PRODUCTS</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>Sweet Moments Begin Here!</h2>
+
+  <p>
+    Welcome to MEHAR BAKES.<br>
+    Freshly Homemade Cakes, Cookies,<br>
+    Brownies and More.
+  </p>
+
+  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Explore Our Products
+  </button>
+</section>
+
+<section class="section" id="products">
+  <h2>Our Delicious Products</h2>
+  <p>Made with love, baked with happiness.</p>
+
+  <div class="products">
+
+    <div class="card">
+      <div class="product-placeholder">🎂</div>
+      <h3>Beautiful Cakes</h3>
+      <p>Homemade cakes for your special moments.</p>
+    </div>
+
+    <div class="card">
+      <div class="product-placeholder">🍪</div>
+      <h3>Fresh Cookies</h3>
+      <p>Delicious cookies made with love.</p>
+    </div>
+
+    <div class="card">
+      <div class="product-placeholder">🍫</div>
+      <h3>Chocolate Brownies</h3>
+      <p>Rich and delicious homemade brownies.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>ABOUT MEHAR BAKES</h2>
+
+  <p>
+    Welcome to MEHAR BAKES!
+    We believe every celebration deserves
+    something sweet. Our homemade cakes,
+    cookies and brownies are prepared with
+    love and care to make your moments special.
+    <br><br>
+    Baked with love, served with happiness.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Order Your Favourite Treats!</h2>
+
+  <p>Contact us to place your order.</p>
+
+  <a class="order-btn"
+     href="https://wa.me/92XXXXXXXXXX"
+     target="_blank">
+     Order on WhatsApp
+  </a>
+</section>
+
+<footer>
+  <h3>MEHAR BAKES</h3>
+  <p>Homemade With Love ❤️</p>
+  <p>Cakes • Cookies • Brownies and More</p>
+  <p>© 2026 MEHAR BAKES</p>
+</footer>
+
+</body>
+</html>
+
