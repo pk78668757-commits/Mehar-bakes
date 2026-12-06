@@ -302,13 +302,15 @@ footer {
 
       <h3>Fudge Cake</h3>
 
-      <p>
-        Creamy Malt Frosting with an extremely soft sponge,
-        and made perfectly chocolatey for your taste buds.
-      </p>
+      <details>
+        <summary>View Description</summary>
+        <p>
+          Creamy Malt Frosting with an extremely soft sponge,
+          and made perfectly chocolatey for your taste buds.
+        </p>
+      </details>
 
-      <select id="fudgeSize" onchange="updateFudgePrice()"
-              style="width:100%;padding:7px;margin:6px 0;">
+      <select id="fudgeSize" onchange="updateFudgePrice()">
         <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
         <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
         <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
@@ -330,14 +332,16 @@ footer {
 
       <h3>Vanilla Cake</h3>
 
-      <p>
-        Creamy vanilla frosting with an extremely soft sponge,
-        layered with delicious vanilla cream and made perfectly
-        sweet to delight your taste buds. 🤍
-      </p>
+      <details>
+        <summary>View Description</summary>
+        <p>
+          Creamy vanilla frosting with an extremely soft sponge,
+          layered with delicious vanilla cream and made perfectly
+          sweet to delight your taste buds. 🤍
+        </p>
+      </details>
 
-      <select id="vanillaSize" onchange="updateVanillaPrice()"
-              style="width:100%;padding:7px;margin:6px 0;">
+      <select id="vanillaSize" onchange="updateVanillaPrice()">
         <option value="900" data-weight="1">1 Pound - Rs. 900</option>
         <option value="1500" data-weight="2">2 Pound - Rs. 1,500</option>
         <option value="2300" data-weight="3">3 Pound - Rs. 2,300</option>
@@ -354,6 +358,8 @@ footer {
 
   </div>
 </div>
+  
+
   
   
 <!-- COOKIES -->
@@ -441,6 +447,23 @@ function updateFudgePrice() {
       weight + " Pound, Rs. " + price
     );
 }
+  
+function updateVanillaPrice() {
+  const select = document.getElementById("vanillaSize");
+  const price = select.value;
+  const weight = select.options[select.selectedIndex].dataset.weight;
+
+  document.getElementById("vanillaPrice").innerText =
+    "Rs. " + Number(price).toLocaleString("en-PK");
+
+  document.getElementById("vanillaOrder").href =
+    "https://wa.me/923053733161?text=" +
+    encodeURIComponent(
+      "Hello MEHAR BAKES! I want Vanilla Cake, " +
+      weight + " Pound, Rs. " + price
+    );
+}
+  
 </script>
   
 </body>
