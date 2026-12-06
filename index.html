@@ -240,54 +240,76 @@ footer {
   </button>
 </section>
 
+
 <section class="section" id="products">
   <h2>Our Delicious Products</h2>
   <p>Made with love, baked with happiness.</p>
 
-  <div class="products">
+  <div class="category-buttons">
+    <button onclick="showCategory('cakes')">Cakes</button>
+    <button onclick="showCategory('biscuits')">Biscuits</button>
+    <button onclick="showCategory('brownies')">Brownies</button>
+  </div>
 
-<div class="card">
-  <img src="IMG-20261206-WA0049.jpg"
-       alt="Fudge Cake"
-       style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+  <!-- CAKES -->
+  <div id="cakes" class="category">
+    <h2>Our Cakes</h2>
+    <div class="products">
 
-  <h3>Fudge Cake</h3>
+      <div class="card">
+        <img src="IMG-20261206-WA0049.jpg"
+             alt="Fudge Cake"
+             style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
 
-  <p>
-    Creamy Malt Frosting with an extremely soft sponge,
-    and made perfectly chocolatey for your taste buds.
-  </p>
+        <h3>Fudge Cake</h3>
+        <p>
+          Creamy Malt Frosting with an extremely soft sponge,
+          and made perfectly chocolatey for your taste buds.
+        </p>
 
-  <select id="fudgeSize" onchange="updateFudgePrice()"
-          style="padding:10px;margin:12px;width:90%;">
-    <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
-    <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
-    <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
-  </select>
+        <select id="fudgeSize" onchange="updateFudgePrice()"
+                style="padding:10px;margin:12px;width:90%;">
+          <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
+          <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
+          <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
+        </select>
 
-  <h3 id="fudgePrice">Rs. 1,600</h3>
+        <h3 id="fudgePrice">Rs. 1,600</h3>
 
-  <a class="order-btn" id="fudgeOrder"
-     href="https://wa.me/923053733161?text=I%20want%20Fudge%20Cake">
-    Order on WhatsApp
-  </a>
-</div>
-    
+        <a class="order-btn" id="fudgeOrder"
+           href="https://wa.me/923053733161?text=I%20want%20Fudge%20Cake">
+          Order on WhatsApp
+        </a>
+      </div>
 
-    <div class="card">
-      <div class="product-placeholder">🍪</div>
-      <h3>Fresh Cookies</h3>
-      <p>Delicious cookies made with love.</p>
     </div>
+  </div>
 
-    <div class="card">
-      <div class="product-placeholder">🍫</div>
-      <h3>Chocolate Brownies</h3>
-      <p>Rich and delicious homemade brownies.</p>
+  <!-- BISCUITS -->
+  <div id="biscuits" class="category" style="display:none;">
+    <h2>Our Biscuits</h2>
+    <div class="products">
+      <div class="card">
+        <div class="product-placeholder">🍪</div>
+        <h3>Coming Soon</h3>
+        <p>Our delicious biscuits will be available soon.</p>
+      </div>
     </div>
+  </div>
 
+  <!-- BROWNIES -->
+  <div id="brownies" class="category" style="display:none;">
+    <h2>Our Brownies</h2>
+    <div class="products">
+      <div class="card">
+        <div class="product-placeholder">🍫</div>
+        <h3>Coming Soon</h3>
+        <p>Our homemade brownies will be available soon.</p>
+      </div>
+    </div>
   </div>
 </section>
+  
 
 <section class="about" id="about">
   <h2>ABOUT MEHAR BAKES</h2>
