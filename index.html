@@ -241,6 +241,130 @@ footer {
   min-width: 0;
   width: 100%;
 }
+  
+/* PRODUCT CARDS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+.card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  padding: 10px;
+  border-radius: 14px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 145px !important;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.view-btn {
+  width: 100%;
+  padding: 10px;
+  background: #8b6193;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* POPUP */
+.product-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.modal-content h2 {
+  color: #895f91;
+}
+
+.modal-content p {
+  color: #716474;
+  line-height: 1.6;
+}
+
+.modal-content select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+
+.modal-price {
+  color: #895f91;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #8b6193;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-content .order-btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+@media(max-width:350px) {
+  .products {
+    gap: 8px;
+    padding: 5px;
+  }
+}
+  
 </style>
 </head>
 
@@ -294,67 +418,34 @@ footer {
 
   <div class="products">
 
-    <!-- FUDGE CAKE -->
-    <div class="card">
-      <img src="IMG-20261206-WA0049.jpg"
-           alt="Fudge Cake"
-           style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+    
+<!-- FUDGE CAKE -->
+<div class="card">
 
-      <h3>Fudge Cake</h3>
+  <img src="IMG-20261206-WA0049.jpg" alt="Fudge Cake">
 
-      <details>
-        <summary>View Description</summary>
-        <p>
-          Creamy Malt Frosting with an extremely soft sponge,
-          and made perfectly chocolatey for your taste buds.
-        </p>
-      </details>
+  <h3>Fudge Cake</h3>
 
-      <select id="fudgeSize" onchange="updateFudgePrice()">
-        <option value="1600" data-weight="2">2 Pound - Rs. 1,600</option>
-        <option value="2500" data-weight="3">3 Pound - Rs. 2,500</option>
-        <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
-      </select>
+  <button class="view-btn" onclick="openProduct('fudge')">
+    View Details
+  </button>
 
-      <h3 id="fudgePrice">Rs. 1,600</h3>
+</div>
+    
+   
+<!-- VANILLA CAKE -->
+<div class="card">
 
-      <a class="order-btn" id="fudgeOrder"
-         href="https://wa.me/923053733161?text=I%20want%20Fudge%20Cake">
-        Order on WhatsApp
-      </a>
-    </div>
+  <img src="IMG-20261207-WA0000.jpg" alt="Vanilla Cake">
 
-    <!-- VANILLA CAKE -->
-    <div class="card">
-      <img src="IMG-20261207-WA0000.jpg"
-           alt="Vanilla Cake"
-           style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+  <h3>Vanilla Cake</h3>
 
-      <h3>Vanilla Cake</h3>
+  <button class="view-btn" onclick="openProduct('vanilla')">
+    View Details
+  </button>
 
-      <details>
-        <summary>View Description</summary>
-        <p>
-          Creamy vanilla frosting with an extremely soft sponge,
-          layered with delicious vanilla cream and made perfectly
-          sweet to delight your taste buds. 🤍
-        </p>
-      </details>
-
-      <select id="vanillaSize" onchange="updateVanillaPrice()">
-        <option value="900" data-weight="1">1 Pound - Rs. 900</option>
-        <option value="1500" data-weight="2">2 Pound - Rs. 1,500</option>
-        <option value="2300" data-weight="3">3 Pound - Rs. 2,300</option>
-        <option value="3000" data-weight="4">4 Pound - Rs. 3,000</option>
-      </select>
-
-      <h3 id="vanillaPrice">Rs. 900</h3>
-
-      <a class="order-btn" id="vanillaOrder"
-         href="https://wa.me/923053733161?text=I%20want%20Vanilla%20Cake">
-        Order on WhatsApp
-      </a>
-    </div>
+</div>
+    
 
   </div>
 </div>
@@ -432,39 +523,125 @@ function showCategory(categoryName) {
   document.getElementById(categoryName).style.display = 'block';
 }
 
-function updateFudgePrice() {
-  const select = document.getElementById("fudgeSize");
-  const price = select.value;
+const productsData = {
+  fudge: {
+    name: "Fudge Cake",
+    image: "IMG-20261206-WA0049.jpg",
+    description: "Creamy Malt Frosting with an extremely soft sponge, and made perfectly chocolatey for your taste buds.",
+    sizes: [
+      { weight: 2, price: 1600 },
+      { weight: 3, price: 2500 },
+      { weight: 4, price: 3000 }
+    ]
+  },
+
+  vanilla: {
+    name: "Vanilla Cake",
+    image: "IMG-20261207-WA0000.jpg",
+    description: "Creamy vanilla frosting with an extremely soft sponge, layered with delicious vanilla cream and made perfectly sweet to delight your taste buds. 🤍",
+    sizes: [
+      { weight: 1, price: 900 },
+      { weight: 2, price: 1500 },
+      { weight: 3, price: 2300 },
+      { weight: 4, price: 3000 }
+    ]
+  }
+};
+
+let selectedProduct = "";
+
+function openProduct(productName) {
+  selectedProduct = productName;
+
+  const product = productsData[productName];
+
+  document.getElementById("modalImage").src = product.image;
+  document.getElementById("modalTitle").innerText = product.name;
+  document.getElementById("modalDescription").innerText = product.description;
+
+  const sizeSelect = document.getElementById("modalSize");
+  sizeSelect.innerHTML = "";
+
+  product.sizes.forEach(function(item) {
+    const option = document.createElement("option");
+    option.value = item.price;
+    option.dataset.weight = item.weight;
+    option.textContent = item.weight + " Pound - Rs. " +
+      item.price.toLocaleString("en-PK");
+
+    sizeSelect.appendChild(option);
+  });
+
+  changeProductPrice();
+
+  document.getElementById("productModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function changeProductPrice() {
+  const select = document.getElementById("modalSize");
+  const price = Number(select.value);
   const weight = select.options[select.selectedIndex].dataset.weight;
+  const product = productsData[selectedProduct];
 
-  document.getElementById("fudgePrice").innerText =
-    "Rs. " + Number(price).toLocaleString("en-PK");
+  document.getElementById("modalPrice").innerText =
+    "Rs. " + price.toLocaleString("en-PK");
 
-  document.getElementById("fudgeOrder").href =
+  document.getElementById("modalOrder").href =
     "https://wa.me/923053733161?text=" +
     encodeURIComponent(
-      "Hello MEHAR BAKES! I want Fudge Cake, " +
-      weight + " Pound, Rs. " + price
+      "Hello MEHAR BAKES! I want " + product.name +
+      ", " + weight + " Pound, Rs. " + price
     );
 }
-  
-function updateVanillaPrice() {
-  const select = document.getElementById("vanillaSize");
-  const price = select.value;
-  const weight = select.options[select.selectedIndex].dataset.weight;
 
-  document.getElementById("vanillaPrice").innerText =
-    "Rs. " + Number(price).toLocaleString("en-PK");
-
-  document.getElementById("vanillaOrder").href =
-    "https://wa.me/923053733161?text=" +
-    encodeURIComponent(
-      "Hello MEHAR BAKES! I want Vanilla Cake, " +
-      weight + " Pound, Rs. " + price
-    );
+function closeProduct() {
+  document.getElementById("productModal").classList.remove("show");
+  document.body.style.overflow = "";
 }
+
+document.getElementById("productModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeProduct();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeProduct();
+  }
+});
+
+  </script>
   
-</script>
+<!-- PRODUCT POPUP -->
+<div class="product-modal" id="productModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" onclick="closeProduct()">
+      &times;
+    </button>
+
+    <img id="modalImage" src="" alt="Cake">
+
+    <h2 id="modalTitle"></h2>
+
+    <p id="modalDescription"></p>
+
+    <select id="modalSize" onchange="changeProductPrice()">
+    </select>
+
+    <h3 class="modal-price" id="modalPrice"></h3>
+
+    <a class="order-btn" id="modalOrder" href="#" target="_blank">
+      Order on WhatsApp
+    </a>
+
+  </div>
+
+</div>
+  
   
 </body>
 </html>
