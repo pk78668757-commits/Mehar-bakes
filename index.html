@@ -457,7 +457,33 @@ footer {
   </button>
 
 </div>    
+<!-- PINEAPPLE CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0000.jpg" alt="Pineapple Cake">
+  <h3>Pineapple Cake</h3>
+  <button class="view-btn" onclick="openProduct('pineapple')">View Details</button>
+</div>
 
+<!-- THREE MILK CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0001.jpg" alt="Three Milk Cake">
+  <h3>Three Milk Cake</h3>
+  <button class="view-btn" onclick="openProduct('threeMilk')">View Details</button>
+</div>
+
+<!-- HOMEMADE TEA CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0002.jpg" alt="Homemade Tea Cake">
+  <h3>Homemade Tea Cake</h3>
+  <button class="view-btn" onclick="openProduct('tea')">View Details</button>
+</div>
+
+<!-- RED VELVET CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0003.jpg" alt="Red Velvet Cake">
+  <h3>Red Velvet Cake</h3>
+  <button class="view-btn" onclick="openProduct('redVelvet')">View Details</button>
+</div>
   </div>
 </div>
   
@@ -566,6 +592,53 @@ const productsData = {
       { weight: 1, price: 900 },
       { weight: 2, price: 1500 }
     ]
+  },
+    pineapple: {
+    name: "Pineapple Cake",
+    image: "IMG-20261214-WA0000.jpg",
+    description: "Creamy pineapple frosting with an extremely soft sponge, layered with delicious pineapple cream and made perfectly fruity and refreshing. 🍍",
+    sizes: [
+      { weight: 1, price: 900 },
+      { weight: 2, price: 1700 },
+      { weight: 3, price: 2600 },
+      { weight: 4, price: 3300 }
+    ]
+  },
+
+  threeMilk: {
+    name: "Three Milk Cake",
+    image: "IMG-20261214-WA0001.jpg",
+    description: "A super soft and moist sponge soaked in a rich blend of three milks, topped with creamy frosting and made perfectly sweet for a melt-in-your-mouth experience. 🤍",
+    sizes: [
+      { weight: 1, price: 700 },
+      { weight: 2, price: 1400 },
+      { weight: 3, price: 2500 },
+      { weight: 4, price: 3300 }
+    ]
+  },
+
+  tea: {
+    name: "Homemade Tea Cake",
+    image: "IMG-20261214-WA0002.jpg",
+    description: "Soft, fluffy and freshly baked tea cake, available in delicious vanilla and rich chocolate flavours. Perfect to enjoy with your evening tea. 🤍",
+    sizes: [
+      { weight: "Small - Vanilla", price: 350 },
+      { weight: "Medium - Vanilla", price: 500 },
+      { weight: "Small - Chocolate", price: 350 },
+      { weight: "Medium - Chocolate", price: 500 }
+    ]
+  },
+
+  redVelvet: {
+    name: "Red Velvet Cake",
+    image: "IMG-20261214-WA0003.jpg",
+    description: "A delicious red velvet cake with an incredibly soft and moist sponge, covered in smooth and creamy frosting. Beautifully finished with red velvet cake crumbs for a rich, elegant and delightful treat. ❤️",
+    sizes: [
+      { weight: 1, price: 900 },
+      { weight: 2, price: 1500 },
+      { weight: 3, price: 2300 },
+      { weight: 4, price: 3000 }
+    ]
   }
 };
 
@@ -587,7 +660,9 @@ function openProduct(productName) {
     const option = document.createElement("option");
     option.value = item.price;
     option.dataset.weight = item.weight;
-    option.textContent = item.weight + " Pound - Rs. " +
+    option.textContent = (typeof item.weight === "number"
+      ? item.weight + " Pound"
+      : item.weight) + " - Rs. " +
       item.price.toLocaleString("en-PK");
 
     sizeSelect.appendChild(option);
@@ -612,7 +687,8 @@ function changeProductPrice() {
     "https://wa.me/923053733161?text=" +
     encodeURIComponent(
       "Hello MEHAR BAKES! I want " + product.name +
-      ", " + weight + " Pound, Rs. " + price
+      ", " + (isNaN(Number(weight)) ? weight : weight + " Pound") +
+      ", Rs. " + price
     );
 }
 
