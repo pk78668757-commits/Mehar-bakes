@@ -492,6 +492,26 @@ footer {
     View Details
   </button>
 </div>
+    <!-- CHOCOLATE CHIP CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0006.jpg" alt="Chocolate Chip Cake">
+  <h3>Chocolate Chip Cake</h3>
+  <button class="view-btn" onclick="openProduct('chocochip')">View Details</button>
+</div>
+
+<!-- MARBLE CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0005.jpg" alt="Marble Cake">
+  <h3>Marble Cake</h3>
+  <button class="view-btn" onclick="openProduct('marble')">View Details</button>
+</div>
+
+<!-- CLOUD CAKE -->
+<div class="card">
+  <img src="IMG-20261214-WA0007.jpg" alt="Cloud Cake">
+  <h3>Cloud Cake</h3>
+  <button class="view-btn" onclick="openProduct('cloud')">View Details</button>
+</div>
   </div>
 </div>
   
@@ -658,10 +678,38 @@ const productsData = {
       { weight: 2, price: 1800 },
       { weight: 3, price: 2600 },
       { weight: 4, price: 3400 }
+        ]
+  },
+
+  chocochip: {
+    name: "Chocolate Chip Cake",
+    image: "IMG-20261214-WA0006.jpg",
+    description: "Creamy chocolate frosting with an extremely soft sponge, loaded with delicious chocolate chips and made perfectly rich and sweet to satisfy your taste buds. 🍫",
+    sizes: [
+      { weight: 1, price: 1500 },
+      { weight: 2, price: 2500 }
+    ]
+  },
+
+  marble: {
+    name: "Marble Cake",
+    image: "IMG-20261214-WA0005.jpg",
+    description: "An extremely soft and fluffy sponge beautifully swirled with rich chocolate and sweet vanilla flavours, baked to perfection for a deliciously moist and satisfying treat. 🤎",
+    sizes: [
+      { weight: 1, price: 600 },
+      { weight: 2, price: 1200 }
+    ]
+  },
+
+  cloud: {
+    name: "Cloud Cake",
+    image: "IMG-20261214-WA0007.jpg",
+    description: "A light, fluffy cloud-like cake with an irresistibly soft texture, topped with smooth and creamy frosting. Delicately sweet and perfectly melt-in-your-mouth with every bite! ☁️🤍",
+    sizes: [
+      { weight: "Single", price: 500 }
     ]
   }
 };
-
 let selectedProduct = "";
 
 function openProduct(productName) {
