@@ -517,16 +517,24 @@ footer {
   
 
   
-  
+
 <!-- COOKIES -->
 <div id="cookies" class="category" style="display:none;">
   <h2>Our Cookies</h2>
+
   <div class="products">
+
+    <!-- MINI COOKIE BITES -->
     <div class="card">
-      <div class="product-placeholder">🍪</div>
-      <h3>Coming Soon</h3>
-      <p>Our delicious homemade cookies will be available soon.</p>
+      <img src="IMG-20261228-WA0010.jpg" alt="Mini Cookie Bites">
+
+      <h3>Mini Cookie Bites</h3>
+
+      <button class="view-btn" onclick="openProduct('miniCookies')">
+        View Details
+      </button>
     </div>
+
   </div>
 </div>
   
@@ -707,6 +715,16 @@ const productsData = {
     description: "A light, fluffy cloud-like cake with an irresistibly soft texture, topped with smooth and creamy frosting. Delicately sweet and perfectly melt-in-your-mouth with every bite! ☁️🤍",
     sizes: [
       { weight: "Single", price: 500 }
+    ]
+  },
+
+  miniCookies: {
+    name: "Mini Cookie Bites",
+    image: "IMG-20261228-WA0010.jpg",
+    description: "Freshly baked, soft and chewy chocolate chip cookies loaded with rich chocolate chunks, served with a smooth and delicious chocolate dip for the perfect sweet treat. 🍪🍫",
+    sizes: [
+      { weight: "18 Pieces", price: 800 },
+      { weight: "36 Pieces", price: 1500 }
     ]
   }
 };
