@@ -540,16 +540,49 @@ footer {
   
 
   <!-- BROWNIES -->
-  <div id="brownies" class="category" style="display:none;">
-    <h2>Our Brownies</h2>
-    <div class="products">
-      <div class="card">
-        <div class="product-placeholder">🍫</div>
-        <h3>Coming Soon</h3>
-        <p>Our homemade brownies will be available soon.</p>
-      </div>
+<div id="brownies" class="category" style="display:none;">
+  <h2>Our Brownies</h2>
+
+  <div class="products">
+
+    <!-- MINI BROWNIE BITES -->
+    <div class="card">
+      <img src="IMG-20261228-WA0012.jpg" alt="Mini Brownie Bites">
+      <h3>Mini Brownie Bites</h3>
+      <button class="view-btn" onclick="openProduct('miniBrownies')">
+        View Details
+      </button>
     </div>
+
+    <!-- PLAIN FUDGE BROWNIE -->
+    <div class="card">
+      <img src="IMG-20261228-WA0014.jpg" alt="Plain Fudge Brownie">
+      <h3>Plain Fudge Brownie</h3>
+      <button class="view-btn" onclick="openProduct('plainFudge')">
+        View Details
+      </button>
+    </div>
+
+    <!-- CHOCOCHIP BROWNIE -->
+    <div class="card">
+      <img src="IMG-20261228-WA0013.jpg" alt="Chocochip Brownie">
+      <h3>Chocochip Brownie</h3>
+      <button class="view-btn" onclick="openProduct('chocochipBrownie')">
+        View Details
+      </button>
+    </div>
+
+    <!-- NUTELLA BROWNIE -->
+    <div class="card">
+      <img src="IMG-20261228-WA0011.jpg" alt="Nutella Brownie">
+      <h3>Nutella Brownie</h3>
+      <button class="view-btn" onclick="openProduct('nutellaBrownie')">
+        View Details
+      </button>
+    </div>
+
   </div>
+</div>
 </section>
   
 
@@ -718,13 +751,53 @@ const productsData = {
     ]
   },
 
-  miniCookies: {
+    miniCookies: {
     name: "Mini Cookie Bites",
     image: "IMG-20261228-WA0010.jpg",
     description: "Freshly baked, soft and chewy chocolate chip cookies loaded with rich chocolate chunks, served with a smooth and delicious chocolate dip for the perfect sweet treat. 🍪🍫",
     sizes: [
       { weight: "18 Pieces", price: 800 },
       { weight: "36 Pieces", price: 1500 }
+    ]
+  },
+
+  miniBrownies: {
+    name: "Mini Brownie Bites",
+    image: "IMG-20261228-WA0012.jpg",
+    description: "Rich, fudgy and irresistibly chocolatey brownies with a soft, gooey centre and a perfectly crackly top, served with a delicious chocolate dip for the ultimate sweet indulgence. 🍫🤎",
+    sizes: [
+      { weight: "18 Pieces", price: 800 },
+      { weight: "36 Pieces", price: 1500 }
+    ]
+  },
+
+  plainFudge: {
+    name: "Plain Fudge Brownie",
+    image: "IMG-20261228-WA0014.jpg",
+    description: "Rich, decadent and irresistibly fudgy brownies with a soft, gooey chocolate centre and a perfectly crackly top, made to satisfy every chocolate craving. 🍫🤎",
+    sizes: [
+      { weight: "1 Piece", price: 200 },
+      { weight: "4 Pieces", price: 800 }
+    ]
+  },
+
+  chocochipBrownie: {
+    name: "Chocochip Brownie",
+    image: "IMG-20261228-WA0013.jpg",
+    description: "Rich, fudgy chocolate brownies loaded with delicious chocolate chips, featuring a soft, moist centre and a crispy crackly top for an extra chocolatey bite. 🍫",
+    sizes: [
+      { weight: "1 Piece", price: 200 },
+      { weight: "4 Pieces", price: 800 }
+    ]
+  },
+
+  nutellaBrownie: {
+    name: "Nutella Brownie",
+    image: "IMG-20261228-WA0011.jpg",
+    description: "Rich, fudgy and irresistibly chocolatey brownies topped with a generous drizzle of creamy Nutella, bringing you a smooth, nutty and heavenly chocolate experience in every bite. 🍫🤎",
+    sizes: [
+      { weight: "1 Piece", price: 200 },
+      { weight: "4 Pieces", price: 800 }
     ]
   }
 };
